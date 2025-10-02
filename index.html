@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Barcelona - Més que un club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+            tailwind.config = {
+                darkMode: 'class'
+            }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-barca {
+            background: linear-gradient(135deg, #004d98 0%, #a50044 100%);
+        }
+        .carousel-item {
+            display: none;
+        }
+        .carousel-item.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+
+</head>
+<body class="bg-white dark:bg-gray-900 transition-colors duration-300">
+    
+    <header class="gradient-barca text-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <a href="https://www.fcbarcelona.com" target="_blank" class="flex items-center space-x-3">
+                        <img src="Imagenes/Logo.png" alt="FC Barcelona" class="h-12 w-auto">
+                        <span class="text-2xl font-bold hidden md:block">FC Barcelona</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="hover:text-yellow-300 transition">Inicio</a>
+                    <a href="#equipo" class="hover:text-yellow-300 transition">Equipo</a>
+                    <a href="#historia" class="hover:text-yellow-300 transition">Historia</a>
+                    <a href="#estadio" class="hover:text-yellow-300 transition">Estadio</a>
+                    <a href="#contacto" class="hover:text-yellow-300 transition">Contacto</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-moon text-xl"></i>
+                    </button>
+                    <button id="menuToggle" class="md:hidden p-2 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 space-y-3">
+                <a href="#inicio" class="block hover:text-yellow-300 transition py-2">Inicio</a>
+                <a href="#equipo" class="block hover:text-yellow-300 transition py-2">Equipo</a>
+                <a href="#historia" class="block hover:text-yellow-300 transition py-2">Historia</a>
+                <a href="#estadio" class="block hover:text-yellow-300 transition py-2">Estadio</a>
+                <a href="#contacto" class="block hover:text-yellow-300 transition py-2">Contacto</a>
+            </div>
+        </nav>
+    </header>
+
+    <section id="inicio" class="relative h-96 md:h-[600px] overflow-hidden">
+        <div id="carousel" class="relative h-full">
+            <div class="carousel-item active absolute w-full h-full">
+                <img src="Imagenes/estadio1.jpg" alt="Camp Nou" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <div class="text-center text-white fade-in">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">Més que un club</h1>
+                        <p class="text-xl md:text-2xl">FC Barcelona - La historia continúa</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item absolute w-full h-full">
+                <img src="Imagenes/messi1.jpg" alt="Fútbol" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">Pasión Blaugrana</h1>
+                        <p class="text-xl md:text-2xl">Leyendas en todos los tiempos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item absolute w-full h-full">
+                <img src="Imagenes/lema.jpg" 
+                     alt="Trofeos" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">Tradición y Gloria</h1>
+                        <p class="text-xl md:text-2xl">Más de 120 años de historia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button id="prevSlide" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="nextSlide" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </section>
+
+    <main class="container mx-auto px-4 py-16">
+    <section id="equipo" class="mb-24">
+        <h2 class="text-4xl font-extrabold text-center mb-16 gradient-text text-black dark:text-white">Nuestro Equipo</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            
+            <div class="bg-gradient-to-br from-blue-100 to-red-100 dark:from-blue-900 dark:to-red-900 rounded-2xl p-6 hover:shadow-2xl transform hover:-translate-y-2 transition">
+                <div class="text-center">
+                    <img src="Imagenes/equipo1.jpg" alt="Primer Equipo" class="w-48 h-auto object-cover mx-auto mb-4 shadow-md">
+                    <h3 class="text-2xl font-bold mb-2 text-gray-800 dark:text-white">Primer Equipo</h3>
+                    <p class="text-gray-700 dark:text-gray-300">Los mejores jugadores del mundo vistiendo la camiseta blaugrana.</p>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-blue-100 to-red-100 dark:from-blue-900 dark:to-red-900 rounded-2xl p-6 hover:shadow-2xl transform hover:-translate-y-2 transition">
+                <div class="text-center">
+                    <img src="Imagenes/trofeos.jpg" alt="Palmarés" class="w-32 h-auto object-cover mx-auto mb-4 shadow-md">
+                    <h3 class="text-2xl font-bold mb-2 text-gray-800 dark:text-white">Palmarés</h3>
+                    <p class="text-gray-700 dark:text-gray-300">26 Ligas, 31 Copas del Rey, 5 Champions League.</p>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-blue-100 to-red-100 dark:from-blue-900 dark:to-red-900 rounded-2xl p-6 hover:shadow-2xl transform hover:-translate-y-2 transition">
+                <div class="text-center">
+                    <img src="Imagenes/Filo.jpg" alt="Filosofía Barça" class="w-auto h-48 object-cover mx-auto mb-4 shadow-md">
+                    <h3 class="text-2xl font-bold mb-2 text-gray-800 dark:text-white">Filosofía</h3>
+                    <p class="text-gray-700 dark:text-gray-300">El ADN Barça: posesión, técnica y espectáculo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia" class="mb-24 bg-gray-100 dark:bg-gray-800 rounded-2xl p-12 shadow-lg">
+        <h2 class="text-4xl font-extrabold text-center mb-12 gradient-text text-black dark:text-white">Nuestra Historia</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h3 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white">125 años de excelencia</h3>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
+                    Fundado en 1899 por Joan Gamper, el FC Barcelona se ha convertido en uno de los clubes más exitosos y admirados del mundo. Con una filosofía única de juego y valores que trascienden el deporte.
+                </p>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
+                    Desde Johan Cruyff hasta Messi, pasando por Ronaldinho, Xavi, Iniesta y muchos más, las leyendas del Barça han marcado época en el fútbol mundial.
+                </p>
+            </div>
+            <div class="relative">
+                <img src="Imagenes/historia.jpg" alt="Historia del FC Barcelona" class="rounded-xl shadow-2xl object-cover w-full h-72">
+                <div class="absolute bottom-4 left-4 bg-white dark:bg-gray-900 px-4 py-2 rounded-lg shadow-md">
+                    <h4 class="text-3xl font-bold text-blue-700 dark:text-yellow-400">1899</h4>
+                    <p class="text-gray-600 dark:text-gray-300">Año de fundación</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="estadio" class="py-20 bg-gray-100 dark:bg-gray-800 rounded-2xl">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-extrabold text-center mb-12 gradient-text text-black dark:text-white">Nuestro Estadio</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-extrabold mb-6 text-gray-800 dark:text-white">Camp Nou</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+                        El Camp Nou es más que un estadio, es el hogar de millones de culés alrededor del mundo. Con capacidad para más de 99,000 espectadores, es uno de los estadios más emblemáticos del fútbol mundial.
+                    </p>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                        Inaugurado en 1957, ha sido testigo de innumerables momentos históricos y continúa siendo la fortaleza del FC Barcelona.
+                    </p>
+                </div>
+                <div>
+                    <img src="Imagenes/camp.jpg" alt="Camp Nou" class="rounded-xl shadow-2xl w-full h-80 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="my-24 text-center">
+        <h2 class="text-4xl font-extrabold mb-10 gradient-text text-black dark:text-white">Contacto</h2>
+        <div class="bg-gradient-to-r from-blue-100 to-red-100 dark:from-blue-900 dark:to-red-900 rounded-2xl p-10 max-w-2xl mx-auto shadow-lg">
+            <p class="text-lg mb-8 text-gray-800 dark:text-gray-200">¿Tienes alguna pregunta? ¡Contáctanos!</p>
+            <div class="space-y-6">
+                <div class="flex items-center justify-center space-x-4">
+                    <i class="fas fa-envelope text-2xl text-blue-700 dark:text-yellow-400"></i>
+                    <span class="text-lg text-black dark:text-white">info@fcbarcelona.com</span>
+                </div>
+                <div class="flex items-center justify-center space-x-4">
+                    <i class="fas fa-phone text-2xl text-blue-700 dark:text-yellow-400"></i>
+                    <span class="text-lg text-black dark:text-white">+34 902 1899 00</span>
+                </div>
+                <div class="flex items-center justify-center space-x-4">
+                    <i class="fas fa-map-marker-alt text-2xl text-blue-700 dark:text-yellow-400"></i>
+                    <span class="text-lg text-black dark:text-white">C/ Aristides Maillol, 12, 08028</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+    <footer class="gradient-barca text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">FC Barcelona</h4>
+                    <p class="text-gray-200">Més que un club desde 1899</p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="https://www.facebook.com/fcbarcelona" target="_blank" class="hover:text-yellow-300 transition">
+                            <i class="fab fa-facebook text-2xl"></i>
+                        </a>
+                        <a href="https://twitter.com/FCBarcelona" target="_blank" class="hover:text-yellow-300 transition">
+                            <i class="fab fa-twitter text-2xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/fcbarcelona" target="_blank" class="hover:text-yellow-300 transition">
+                            <i class="fab fa-instagram text-2xl"></i>
+                        </a>
+                        <a href="https://www.youtube.com/fcbarcelona" target="_blank" class="hover:text-yellow-300 transition">
+                            <i class="fab fa-youtube text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-yellow-300 transition">Entradas</a></li>
+                        <li><a href="#" class="hover:text-yellow-300 transition">Calendario</a></li>
+                        <li><a href="#" class="hover:text-yellow-300 transition">Noticias</a></li>
+                        <li><a href="#" class="hover:text-yellow-300 transition">Historia</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Servicios</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-yellow-300 transition">Hazte Socio</a></li>
+                        <li><a href="#" class="hover:text-yellow-300 transition">Barça TV+</a></li>
+                        <li><a href="#" class="hover:text-yellow-300 transition">Tour Camp Nou</a></li>
+                        <li><a href="#" class="hover:text-yellow-300 transition">Escuelas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-gray-200">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>C. d'Aristides Maillol, 12</li>
+                        <li><i class="fas fa-phone mr-2"></i>+34 902 189 900</li>
+                        <li><i class="fas fa-envelope mr-2"></i>info@fcbarcelona.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-blue-400 mt-8 pt-8 text-center text-gray-200">
+                <p>&copy; 2025 FC Barcelona. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/51962713620" 
+       target="_blank"
+       class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition transform hover:scale-110 z-50">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
